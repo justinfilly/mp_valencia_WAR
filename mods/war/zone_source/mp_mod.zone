@@ -1,0 +1,26 @@
+// =====================================================================
+//  WAR mod - multiplayer zone
+//  If Launcher already created this file for you, keep any lines it
+//  generated at the top and paste everything below this comment under them.
+// =====================================================================
+
+// Team Deathmatch -> WAR
+scriptparsetree,scripts/mp/gametypes/tdm.gsc
+
+// WAR gameplay
+scriptparsetree,scripts/mp/war/war.gsc
+scriptparsetree,scripts/mp/war/war_util.gsc
+scriptparsetree,scripts/mp/war/war_koth.gsc
+scriptparsetree,scripts/mp/war/war_ctf.gsc
+scriptparsetree,scripts/mp/war/war_escort.gsc
+
+// Zone edge marker FX (stock). If the linker says any of these are
+// missing, delete these 8 lines - only the zone edge markers are lost.
+fx,ui/fx_koth_marker_neutral
+fx,ui/fx_koth_marker_blue
+fx,ui/fx_koth_marker_orng
+fx,ui/fx_koth_marker_contested
+fx,ui/fx_koth_marker_neutral_window
+fx,ui/fx_koth_marker_blue_window
+fx,ui/fx_koth_marker_orng_window
+fx,ui/fx_koth_marker_contested_window

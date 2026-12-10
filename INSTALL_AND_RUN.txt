@@ -1,0 +1,94 @@
+WAR v1.0.17 - INSTALL AND RUN
+=============================
+
+New to WAR? Read ABOUT_WAR.txt first - it explains the mode and where it
+came from (a Black Ops 4 mode cut early in development).
+
+<BO3> below means your Black Ops 3 install folder,
+for example  C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops III
+
+----------------------------------------------------------------------
+1. CREATE THE MOD IN LAUNCHER
+----------------------------------------------------------------------
+1. Open Mod Tools Launcher.
+2. File > New (or the "+" / New button).
+3. Choose the "mod" template and name it:  war   (lowercase, exactly)
+4. Click Create. Launcher makes  <BO3>\mods\war\  with a zone_source folder.
+
+----------------------------------------------------------------------
+2. COPY THE FILES
+----------------------------------------------------------------------
+5. Copy the contents of this package's  mods\war\  folder into  <BO3>\mods\war\
+   - Open the mp_mod.zone that Launcher created. Keep any lines it already
+     has at the top, and paste the lines from this package's mp_mod.zone
+     below them. If Launcher's file is empty, just replace it.
+6. Copy this package's  usermaps\mp_valencia\  folder over
+   <BO3>\usermaps\mp_valencia\  (replace when asked).
+   This puts mp_valencia.gsc / .csc / .zone back to normal.
+7. Delete these leftover files from the previous setup if they exist:
+     <BO3>\usermaps\mp_valencia\scripts\mp\gametypes\tdm.gsc
+     <BO3>\usermaps\mp_valencia\scripts\mp\war\   (the whole folder)
+
+----------------------------------------------------------------------
+3. BUILD
+----------------------------------------------------------------------
+8. In Launcher, select  mp_valencia  (under usermaps).
+   Tick: Compile BSP, Compile Lights, Link.  Untick Run.  Click Build.
+   (You only need BSP/Lights again if you changed the map in Radiant.)
+9. In Launcher, select  war  (under mods).
+   Tick: Link.  Click Build.
+   Fix any red errors in the log before going further.
+
+----------------------------------------------------------------------
+4. RUN
+----------------------------------------------------------------------
+Option A - from inside the game
+10. Start Black Ops 3, then open Mods from the main menu.
+11. Load "war". The game restarts into the mod.
+12. Multiplayer > Custom Games.
+13. Map: mp_valencia.  Mode: Team Deathmatch.  Start.
+    Optional: in Game Settings set Score Limit to 3 so the stock
+    scoreboard (bottom left) reads "3 POINTS TO WIN" - WAR uses team
+    score for stages won.
+
+Option B - straight from Launcher
+10. Select  war  under mods. Tick Run only.
+11. In the Run options/args box enter:
+      +set fs_game war +set g_gametype tdm +devmap mp_valencia
+12. Click Build (Run).
+
+----------------------------------------------------------------------
+5. CHECK IT IS WORKING
+----------------------------------------------------------------------
+As soon as the map loads you should see in the TOP RIGHT corner:
+
+   WAR BUILD 1.0.17
+
+When prematch ends the WAR status panel appears above it (role, stage,
+tickets, stages won), and on the left of the screen you should see:
+
+   WAR v1.0.17 loaded - attackers: axis  Boots on ground: YES
+   Zone trigger: YES  Zone FX: 12
+   Cells: 2  Deposits: 1
+   Van: YES  Path start: YES
+   Spawns A/D: 8/8  8/8  8/8
+
+and the stage text at the top: "STAGE 1/3: CAPTURE THE ZONE".
+
+- No "WAR BUILD 1.0.17" in the corner and normal TDM plays
+    -> the mod isn't loaded. Load "war" from the Mods menu (or check
+       fs_game war), and make sure the mode is Team Deathmatch.
+- Any "NO" or 0 in the list
+    -> that entity is missing or has the wrong targetname in Radiant
+       (see WAR_RADIANT_SETUP.md). Recompile the map after fixing it.
+- Thrust jump or wall run still works
+    -> check the load check says "Boots on ground: YES". If it does and
+       you can still boost, tell me - the BO3 movement dvar names may
+       need adjusting.
+- The console lines starting with "WAR" / "WAR MAP ERROR" only print
+  when the game runs in developer mode (devmap / developer 1).
+
+Bots for testing (console):  set bot_maxAllies 3; set bot_maxAxis 3
+Hide the load check:         scr_war_debug 0
+Hide the build label:        scr_war_show_build 0
+Allow BO3 exo movement:      scr_war_boots_on_ground 0

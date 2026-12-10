@@ -1,0 +1,53 @@
+WAR - About the game mode
+=========================
+
+WHAT WAR IS
+-----------
+WAR is a team-based, objective-driven attack and defend mode. Instead of
+one objective for the whole match, the attacking team pushes through the
+map in stages. Each stage has its own objective, and the attackers must
+complete it to move forward:
+
+  Stage 1 - Capture the zone
+            Attackers stand in the zone to capture it. Defenders in the
+            zone contest it and can drain the capture back down.
+
+  Stage 2 - Deliver the power cells
+            Attackers grab power cells and carry them to the delivery
+            points. Every delivery point must be filled.
+
+  Stage 3 - Escort the van
+            Attackers stay close to the van to push it along its route
+            to the goal. Defenders can shoot it to disable it for a while.
+
+Attackers have a limited pool of tickets for each stage. Every attacker
+death costs a ticket. If the tickets or the stage timer run out, the
+defenders hold and win. Gates can open as the push moves forward, and
+both teams' spawns move up through the map with each stage.
+
+ORIGIN
+------
+WAR was a game mode in development for Call of Duty: Black Ops 4 that was
+cut early in development and never shipped. Its prototype scripts were
+written for Black Ops 4's engine. In the original, stage 3 was an escort
+of a combat robot rather than a van.
+
+THIS PORT
+---------
+This mod rebuilds WAR for Black Ops 3 PC using the Black Ops 3 Mod Tools,
+starting from those original Black Ops 4 prototype scripts. Systems that
+don't exist in Black Ops 3 were rewritten:
+
+  - The escort robot was replaced with a van that drives a path.
+  - The Black Ops 4 menu UI was replaced with an in-game HUD (stage,
+    tickets, objective progress and a status panel).
+  - Black Ops 4 gametype settings were replaced with console dvars.
+  - Boots on the ground: Black Ops 3's thrust jumping and wall running
+    are turned off while WAR is running.
+
+WAR runs in place of Team Deathmatch while the "war" mod is loaded.
+See INSTALL_AND_RUN.txt to set it up and WAR_RADIANT_SETUP.md to build
+a map for it. Version history is in mods\war\VERSION.txt.
+
+This is a fan-made mod. Call of Duty and Black Ops are trademarks of
+Activision. This mod is not affiliated with or endorsed by Activision.

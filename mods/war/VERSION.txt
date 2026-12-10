@@ -1,0 +1,157 @@
+WAR - Black Ops 3 Multiplayer Mod
+Version 1.0.17
+Date: 2026-12-10
+Target: Black Ops 3 PC Mod Tools (mod "war") + usermap mp_valencia
+
+----------------------------------------------------------------------
+WHAT IT IS
+----------------------------------------------------------------------
+A 3-stage attack / defend mode ported from the Black Ops 4 WAR prototype
+scripts. Attackers must complete each stage in order:
+
+  Stage 1 - Capture the zone       (attackers stand in the zone)
+  Stage 2 - Deliver the power cells (carry cells to a delivery point)
+  Stage 3 - Escort the van          (stay near the van to push it to the goal)
+
+Attackers get a ticket pool per stage. Each attacker death costs tickets.
+If tickets or the stage timer run out, the defenders win.
+
+WAR was a game mode in development for Call of Duty: Black Ops 4 that was
+cut early in development and never shipped. This mod rebuilds it for Black
+Ops 3 PC from the original Black Ops 4 prototype scripts. See
+ABOUT_WAR.txt for more.
+
+WAR replaces Team Deathmatch while the "war" mod is loaded.
+
+----------------------------------------------------------------------
+CHANGES IN 1.0.17
+----------------------------------------------------------------------
+- Added ABOUT_WAR.txt: what WAR is, its origin as a Black Ops 4 mode that
+  was cut early in development, and what this Black Ops 3 port changed.
+  Included in the package root and in mods\war.
+- Short history added to the top of this file.
+- Build stamps, corner label and load check updated to 1.0.17.
+  No gameplay changes.
+
+----------------------------------------------------------------------
+CHANGES IN 1.0.16
+----------------------------------------------------------------------
+- Power cells: every delivery point must now be filled before stage 2 is
+  complete. Each delivery point takes one cell, then closes - its marker
+  disappears and it stops accepting cells. A carrier walking into a
+  completed point is told to take the cell to the other one.
+- New dvar scr_war_cells_per_deposit (default 1) sets how many cells
+  each delivery point needs. Removed scr_war_cells_needed (the total is
+  now delivery points x cells per deposit).
+- If the map has fewer cells than the delivery points need, a map error
+  is shown and the stage completes when every cell is delivered.
+- Build stamps, corner label and load check updated to 1.0.16.
+
+----------------------------------------------------------------------
+CHANGES IN 1.0.15
+----------------------------------------------------------------------
+- Power cell waypoint now tells attackers to TAKE the cell instead of
+  DEFEND. Cells are registered as the defenders' flag that only attackers
+  can carry, so attackers see the enemy flag / take prompt and defenders
+  see their own flag / defend prompt. Pickup, carry, delivery and the
+  30 s reset on a dropped cell are unchanged.
+- Build stamps, corner label and load check updated to 1.0.15.
+
+----------------------------------------------------------------------
+CHANGES IN 1.0.14
+----------------------------------------------------------------------
+- Version bumped to 1.0.14. Every .gsc file now has its build number in
+  its header ("//  WAR build: 1.0.14"), and the corner build label and load
+  check show WAR BUILD 1.0.14.
+- Attackers and defenders swapped: axis now attack by default, allies
+  defend. Set scr_war_attackers allies to switch back.
+- Van path: follows target/targetname, linkto/linkname (what BO3
+  Radiant's Ctrl+K writes on script_structs) and script_linkto/
+  script_linkname links, in either Ctrl+K order. The error message now says what was
+  found when the path can't be built.
+- Fixed: capture zone progress reset to 0 and the zone locked up when a
+  defender stepped in. Capture progress is now handled by the WAR script:
+  attackers only = progress up, both teams = contested (paused, kept),
+  defenders only = progress drains, empty = holds. New dvars:
+  scr_war_koth_decay_rate (1), scr_war_koth_idle_decay (0),
+  scr_war_koth_player_bonus (0).
+- Triggers can now be plain script_structs: a script_struct with
+  targetname war_koth_trigger / war_battery_pickup_trigger /
+  war_battery_deposit_trigger is turned into a trigger_radius in script.
+  Optional struct KVPs "radius" and "height" (defaults: zone 256/128,
+  cell 48/64, deposit 96/96). Radiant trigger_radius ents still work.
+- Power cells: the cell model can be linked to its pickup trigger with
+  target/targetname OR linkto/linkname (BO3 Radiant Ctrl+K). If nothing is
+  linked, the closest script_model within 128 units is used.
+- Load check now includes a MAP SCAN: how many war_ entities exist when
+  the map loads vs after BO3's gameobject cleanup, their targetnames, the
+  number of war_ structs, and a red "DELETED" line naming any war_ entity
+  that has a script_gameobjectname set (BO3 deletes those in TDM).
+- Fixed: linker syntax error in war.gsc ("classes" is a reserved word in
+  BO3 GSC and can't be used as a variable name).
+
+----------------------------------------------------------------------
+CHANGES IN 1.0.13
+----------------------------------------------------------------------
+- Repackaged as a BO3 mod (mods\war) instead of scripts inside the
+  usermap. Overriding the stock Team Deathmatch script from inside a
+  usermap is not picked up by the game, which is why WAR did not run.
+- Removed all client-side (CSC) scripts and clientfields. The zone edge
+  markers are now spawned server side, so the mod has no client and
+  server registration to keep in sync.
+- mp_valencia map scripts and zone are back to their original form.
+  The map only needs the Radiant entities now.
+- Added an on-screen load check when the match starts. It shows the
+  version, the attacking team, and which WAR entities were found in the
+  map (zone trigger, zone FX, cells, deposits, van, path, spawns).
+  Turn it off with: scr_war_debug 0
+- Version number is printed to the console when the mode starts.
+- New build label in the top right corner: "WAR BUILD <version>", shown to
+  everyone from map load (prematch included).
+  Hide it with: scr_war_show_build 0
+- New status panel in the top right corner (dark box under an orange
+  bar): your role (ATTACKING / DEFENDING), current stage, attacker
+  tickets (turns red at 10 or less) and stages won ATK / DEF.
+- The top centre now shows only the current objective and its progress.
+- Boots on the ground: BO3 exo movement is disabled. No thrust/double
+  jump, no boost and no wall running, re-applied on every spawn. Normal
+  jump, sprint, slide and mantle still work.
+  Turn off with: scr_war_boots_on_ground 0
+- Fixed: "Dev only calls must be wrapped in a devblock" script error.
+  All console PrintLn calls are now inside /# #/ dev blocks (they only
+  print when the game runs with developer mode on).
+
+----------------------------------------------------------------------
+FILES
+----------------------------------------------------------------------
+mods\war\ABOUT_WAR.txt                      What WAR is and where it came from
+mods\war\VERSION.txt                        Version history (this file)
+mods\war\zone_source\mp_mod.zone
+mods\war\scripts\mp\gametypes\tdm.gsc       Team Deathmatch -> WAR
+mods\war\scripts\mp\war\war.gsc              Core: stages, tickets, spawns, gates
+mods\war\scripts\mp\war\war_util.gsc         Settings, HUD, messages, scoring
+mods\war\scripts\mp\war\war_koth.gsc         Stage 1 - capture zone
+mods\war\scripts\mp\war\war_ctf.gsc          Stage 2 - power cells
+mods\war\scripts\mp\war\war_escort.gsc       Stage 3 - van escort
+
+usermaps\mp_valencia\scripts\mp\mp_valencia.gsc   (original, WAR lines removed)
+usermaps\mp_valencia\scripts\mp\mp_valencia.csc   (original, WAR lines removed)
+usermaps\mp_valencia\zone_source\mp_valencia.zone (original)
+
+----------------------------------------------------------------------
+KNOWN LIMITATIONS
+----------------------------------------------------------------------
+- Only playable as Team Deathmatch while the mod is loaded (BO3 can't add
+  a new gametype to the menus).
+- Bots don't play the objectives.
+- Boots on the ground only applies while WAR is running (the war mod
+  loaded and Team Deathmatch selected).
+- The stock BO3 scoreboard widget (bottom left: team scores, timer,
+  "points to win") can't be removed from GSC - it is part of BO3's Lua
+  HUD. WAR sets the team scores to stages won and the timer to the stage
+  timer. Set the Score Limit to 3 in the game settings so it reads
+  "3 POINTS TO WIN".
+- Objective marker names (hardpoint, allies_flag, axis_flag, allies_base,
+  axis_base, escort_robot, escort_goal) are the stock BO3 ones. If the
+  linker or the game reports one as unknown, copy the exact name from
+  share\raw\scripts\mp\gametypes\koth.gsc / ctf.gsc / escort.gsc.
